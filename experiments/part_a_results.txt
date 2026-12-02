@@ -1,0 +1,64 @@
+﻿Whole-file collection: 7 docs | chunk collection: 56 chunks
+
+==================================================================================================== 
+BASELINE (whole files)  (top_k=3)
+====================================================================================================
+Q: Can I bring my dog to the cafe?
+   top-1: menu_drinks.txt / (whole file)  dist=0.213  chars=1397  right-file@1=rank 2  answer-text@1=rank 2
+Q: What time do you close on Friday?
+   top-1: hours_access.txt / (whole file)  dist=0.199  chars=1277  right-file@1=YES  answer-text@1=yes
+Q: Do you have oat milk?
+   top-1: allergens.txt / (whole file)  dist=0.194  chars=1618  right-file@1=YES  answer-text@1=yes
+Q: Is there anything vegan to eat?
+   top-1: allergens.txt / (whole file)  dist=0.180  chars=1618  right-file@1=YES  answer-text@1=yes
+Q: How much is a ham sandwich?
+   top-1: menu_food.txt / (whole file)  dist=0.183  chars=1199  right-file@1=YES  answer-text@1=yes
+Q: Where can I park my car?
+   top-1: hours_access.txt / (whole file)  dist=0.202  chars=1277  right-file@1=YES  answer-text@1=yes
+Q: What is the wifi password situation?
+   top-1: faq.txt / (whole file)  dist=0.217  chars=1642  right-file@1=YES  answer-text@1=yes
+Q: I want something warm because it is freezing
+   top-1: menu_drinks.txt / (whole file)  dist=0.194  chars=1397  right-file@1=YES  answer-text@1=yes
+
+  right file at rank 1 : 7/8
+  answer text at rank 1: 7/8
+  answer text in top 3 : 8/8
+  avg characters in top-1 result: 1428
+
+==================================================================================================== 
+IMPROVED (chunks + metadata)  (top_k=3)
+====================================================================================================
+Q: Can I bring my dog to the cafe?
+   top-1: faq.txt / ANIMALS  dist=0.181  chars=188  right-file@1=YES  answer-text@1=yes
+Q: What time do you close on Friday?
+   top-1: hours_access.txt / WHEN WE ARE OPEN  dist=0.130  chars=172  right-file@1=YES  answer-text@1=yes
+Q: Do you have oat milk?
+   top-1: allergens.txt / WITHOUT MILK  dist=0.140  chars=229  right-file@1=YES  answer-text@1=yes
+Q: Is there anything vegan to eat?
+   top-1: allergens.txt / WITHOUT ANIMAL PRODUCTS  dist=0.131  chars=232  right-file@1=YES  answer-text@1=yes
+Q: How much is a ham sandwich?
+   top-1: menu_food.txt / SANDWICHES  dist=0.116  chars=140  right-file@1=YES  answer-text@1=yes
+Q: Where can I park my car?
+   top-1: hours_access.txt / PARKING AND BICYCLES  dist=0.150  chars=128  right-file@1=YES  answer-text@1=yes
+Q: What is the wifi password situation?
+   top-1: faq.txt / IS THERE WIRELESS INTERNET?  dist=0.157  chars=169  right-file@1=YES  answer-text@1=yes
+Q: I want something warm because it is freezing
+   top-1: menu_drinks.txt / TEA AND OTHER THINGS  dist=0.162  chars=243  right-file@1=YES  answer-text@1=rank 2
+
+  right file at rank 1 : 8/8
+  answer text at rank 1: 7/8
+  answer text in top 3 : 8/8
+  avg characters in top-1 result: 188
+
+==================================================================================================== 
+top_k effect on the chunk collection (answer text found within top k)
+====================================================================================================
+  k=1: 7/8 questions have the answer in the results
+  k=3: 8/8 questions have the answer in the results
+  k=5: 8/8 questions have the answer in the results
+
+==================================================================================================== 
+Semantic vs keyword
+====================================================================================================
+  keyword match on 'warm'/'freezing' finds: NOTHING
+  semantic search finds: menu_drinks.txt (distance 0.194)
